@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goal Keeper Duel</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="hud">
+        <div class="hud-item">AI <span id="ai-lives">5</span> lives &middot; <span id="ai-saves">0</span> saves</div>
+        <div class="hud-item hud-time">&#9200; <span id="time">1:00</span></div>
+        <div class="hud-item">You <span id="player-score">0</span> &ndash; <span id="ai-score">0</span> AI</div>
+        <div class="hud-item">You <span id="player-lives">5</span> lives &middot; <span id="player-saves">0</span> saves</div>
+      </div>
+      <canvas id="field" width="800" height="600"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="ball-icon">&#9917;</div>
+          <h1 id="overlay-title">Goal Keeper Duel</h1>
+
+          <div id="overlay-intro">
+            <p class="subtitle">One ball. Two goals. You vs. the AI &mdash; head to head, in real time.</p>
+            <ul class="how-to-play">
+              <li><span class="icon">&#127937;</span> You defend the bottom goal, the AI defends the top.</li>
+              <li><span class="icon">&#128433;&#65039;</span> Move with mouse / touch / &larr; &rarr; / A&nbsp;D.</li>
+              <li><span class="icon">&#9200;</span> Each duel lasts 1 minute &mdash; most goals when time's up wins.</li>
+              <li><span class="icon">&#10084;&#65039;</span> 5 lives each &mdash; concede a goal, lose a life.</li>
+              <li><span class="icon">&#9208;&#65039;</span> Press <kbd>P</kbd> anytime to pause.</li>
+              <li><span class="icon">&#128260;</span> Press <kbd>R</kbd> anytime to restart the duel.</li>
+              <li><span class="icon">&#9209;&#65039;</span> Press <kbd>Q</kbd> anytime to quit the duel.</li>
+            </ul>
+          </div>
+
+          <p id="overlay-result" class="overlay-result hidden"></p>
+
+          <button id="start-btn">Start Duel</button>
+          <p class="hint">or press <kbd>Enter</kbd></p>
+          <p class="hint"><a href="/match.html">Play an 11v11 match instead &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

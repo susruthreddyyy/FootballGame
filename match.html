@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11v11 Match</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="team-dot team-a"></span> Team A <span id="score-a">0</span>
+        </div>
+        <div class="hud-item hud-time">&#9200; <span id="minute">10:00</span></div>
+        <div class="hud-item" id="control-mode">&#127939; You control Team A</div>
+        <div class="hud-item">
+          Team B <span id="score-b">0</span> <span class="team-dot team-b"></span>
+        </div>
+      </div>
+      <canvas id="field" width="1000" height="600"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="ball-icon">&#9917;</div>
+          <h1 id="overlay-title">11v11 Match</h1>
+
+          <div id="overlay-intro">
+            <p class="subtitle">You play Team A, the AI plays Team B &mdash; 11 vs 11, real match rules.</p>
+            <ul class="how-to-play">
+              <li><span class="icon">&#127939;</span> You always control whichever red player is nearest the ball.</li>
+              <li><span class="icon">&#128433;&#65039;</span> Move with &larr; &rarr; &uarr; &darr; or W A S D.</li>
+              <li><span class="icon">&#9917;</span> Press <kbd>Space</kbd> to shoot/pass in the direction you're facing.</li>
+              <li><span class="icon">&#9200;</span> A 10-minute countdown &mdash; match ends when it hits 0:00.</li>
+              <li><span class="icon">&#127942;</span> First team to 5 goals wins instantly &mdash; otherwise most goals when time's up wins.</li>
+              <li><span class="icon">&#129302;</span> Press <kbd>I</kbd> to let the AI auto-play Team A for you (press again to take back control).</li>
+              <li><span class="icon">&#9208;&#65039;</span> Press <kbd>P</kbd> anytime to pause.</li>
+              <li><span class="icon">&#9209;&#65039;</span> Press <kbd>Q</kbd> anytime to quit the match.</li>
+            </ul>
+          </div>
+
+          <p id="overlay-result" class="overlay-result hidden"></p>
+
+          <button id="start-btn">Kick Off</button>
+          <p class="hint">or press <kbd>Enter</kbd></p>
+          <p class="hint"><a href="/index.html">&larr; Back to Goal Keeper Duel</a></p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/match-main.ts"></script>
+  </body>
+</html>
